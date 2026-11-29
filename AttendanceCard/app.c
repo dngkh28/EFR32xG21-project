@@ -31,9 +31,18 @@
 #include "app_assert.h"
 #include "sl_bluetooth.h"
 #include "app.h"
+#include "app_lcd.h"
+#include "ds1307.h"
+#include "sl_sleeptimer.h"
+#include <stdio.h>
 
 // The advertising set handle allocated from Bluetooth stack.
 static uint8_t advertising_set_handle = 0xff;
+
+DS1307_Time_t rtc_time;
+
+char time_string[20];
+char date_string[20];
 
 /**************************************************************************//**
  * Application Init.
@@ -44,6 +53,21 @@ SL_WEAK void app_init(void)
   // Put your additional application init code here!                         //
   // This is called once during start-up.                                    //
   /////////////////////////////////////////////////////////////////////////////
+  DS1307_Init(I2C0);
+
+
+  // Cai dat thoi gian ban dau
+  rtc_time.hour   = 12;
+  rtc_time.minute = 44;
+  rtc_time.second = 0;
+
+  rtc_time.day   = 1;
+  rtc_time.date  = 29;
+  rtc_time.month = 11;
+  rtc_time.year  = 26;
+
+  DS1307_SetTime(&rtc_time);
+  memlcd_app_init();
 }
 
 /**************************************************************************//**
@@ -56,6 +80,9 @@ SL_WEAK void app_process_action(void)
   // This is called infinitely.                                              //
   // Do not call blocking functions from here!                               //
   /////////////////////////////////////////////////////////////////////////////
+  memlcd_app_process_action();
+
+  //sl_sleeptimer_delay_millisecond(1000);
 }
 
 /**************************************************************************//**

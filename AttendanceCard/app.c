@@ -27,23 +27,102 @@
  * 3. This notice may not be removed or altered from any source distribution.
  *
  ******************************************************************************/
+#include <stdbool.h>
 #include "em_common.h"
 #include "app_assert.h"
 #include "sl_bluetooth.h"
+#include "sl_sleeptimer.h"
 #include "app.h"
+#include "app_log.h"
+#include "sl_simple_led_instances.h"
+#include "custom_adv.h"
 
-// The advertising set handle allocated from Bluetooth stack.
-static uint8_t advertising_set_handle = 0xff;
+// Chu kỳ quảng bá (ms). Đơn vị của stack là 0,625 ms nên số điền = ms x 1,6.
+// Sau này nối với lệnh cấu hình từ PC (UART).
+#define ADV_INTERVAL_MS   1000
+#define ADV_INTERVAL_UNIT (ADV_INTERVAL_MS * 8 / 5)
+
+// Chu kỳ đọc RFID và TinyRTC (ms)
+#define READ_PERIOD_MS    1000
+
+// Tín hiệu gửi cho event handler của stack (an toàn khi gọi từ ngắt)
+#define SIGNAL_TICK       (1 << 0)
+
+CustomAdv_t sData;                    // gói quảng bá đang phát
+
+static uint8_t advertising_set_handle = 0xff; // handle do stack cấp
+static bool adv_ready = false;                // true sau khi boot và bắt đầu phát
+static sl_sleeptimer_timer_handle_t read_timer;
+
+/***************************************************************************//**
+ * Hai hàm đọc dữ liệu. Hiện là GIẢ LẬP để kiểm tra quảng bá trước.
+ * Khi ghép phần cứng, chỉ cần thay thân hai hàm này bằng driver thật:
+ *   - rfid_read(): đọc thẻ từ module RFID, trả về MSSV dạng BCD.
+ *   - rtc_read():  đọc TinyRTC (DS1307, I2C): các thanh ghi giây, phút, giờ,
+ *                  ngày, tháng, năm vốn đã là BCD.
+ * Trả về true nếu đọc thành công.
+ ******************************************************************************/
+static bool rfid_read(uint32_t *mssv_bcd)
+{
+  *mssv_bcd = 0x00000001;   // MSSV giả lập
+  return true;
+}
+
+static uint8_t to_bcd(uint8_t v)
+{
+  return (uint8_t)(((v / 10) << 4) | (v % 10));
+}
+
+static bool rtc_read(att_data_t *d)
+{
+  // Đồng hồ phần mềm giả lập, bắt đầu 29/11/2026 08:00:00, chạy theo giây
+  static uint32_t sec_of_day = 8 * 3600;
+  uint32_t t = sec_of_day;
+  sec_of_day = (sec_of_day + READ_PERIOD_MS / 1000) % 86400;
+
+  d->hour = to_bcd(t / 3600);
+  d->minute = to_bcd((t / 60) % 60);
+  d->second = to_bcd(t % 60);
+  d->day = to_bcd(29);
+  d->month = to_bcd(11);
+  d->year = to_bcd(26);
+  return true;
+}
+
+// Đọc cả hai nguồn và gom thành một bản ghi
+static void read_sensors(att_data_t *d)
+{
+  d->status = 0;
+  if (rfid_read(&d->mssv_bcd)) {
+    d->status |= STATUS_RFID_VALID;
+  }
+  if (rtc_read(d)) {
+    d->status |= STATUS_RTC_VALID;
+  }
+}
+
+// Timer hết hạn (trong ngắt): chỉ gửi tín hiệu, việc nặng làm trong event handler
+static void read_timer_cb(sl_sleeptimer_timer_handle_t *handle, void *data)
+{
+  (void)handle;
+  (void)data;
+  sl_bt_external_signal(SIGNAL_TICK);
+}
 
 /**************************************************************************//**
- * Application Init.
+ * Application Init: chạy timer lặp lại để đọc cảm biến theo chu kỳ.
  *****************************************************************************/
 SL_WEAK void app_init(void)
 {
-  /////////////////////////////////////////////////////////////////////////////
-  // Put your additional application init code here!                         //
-  // This is called once during start-up.                                    //
-  /////////////////////////////////////////////////////////////////////////////
+  sl_status_t sc;
+  app_log("AttendanceCard boot\r\n");
+  sc = sl_sleeptimer_start_periodic_timer_ms(&read_timer,
+                                             READ_PERIOD_MS,
+                                             read_timer_cb,
+                                             NULL,
+                                             0,
+                                             0);
+  app_assert_status(sc);
 }
 
 /**************************************************************************//**
@@ -51,76 +130,74 @@ SL_WEAK void app_init(void)
  *****************************************************************************/
 SL_WEAK void app_process_action(void)
 {
-  /////////////////////////////////////////////////////////////////////////////
-  // Put your additional application code here!                              //
-  // This is called infinitely.                                              //
-  // Do not call blocking functions from here!                               //
-  /////////////////////////////////////////////////////////////////////////////
 }
 
 /**************************************************************************//**
- * Bluetooth stack event handler.
- * This overrides the dummy weak implementation.
- *
- * @param[in] evt Event coming from the Bluetooth stack.
+ * Bộ xử lý sự kiện của stack Bluetooth.
  *****************************************************************************/
 void sl_bt_on_event(sl_bt_msg_t *evt)
 {
   sl_status_t sc;
+  att_data_t d;
 
   switch (SL_BT_MSG_ID(evt->header)) {
     // -------------------------------
-    // This event indicates the device has started and the radio is ready.
-    // Do not call any stack command before receiving this boot event!
+    // Boot xong: tạo advertising set, đặt chu kỳ, nạp gói và bắt đầu phát
     case sl_bt_evt_system_boot_id:
-      // Create an advertising set.
       sc = sl_bt_advertiser_create_set(&advertising_set_handle);
       app_assert_status(sc);
 
-      // Generate data for advertising
-      sc = sl_bt_legacy_advertiser_generate_data(advertising_set_handle,
-                                                 sl_bt_advertiser_general_discoverable);
-      app_assert_status(sc);
-
-      // Set advertising interval to 100ms.
+      // Chu kỳ quảng bá
       sc = sl_bt_advertiser_set_timing(
         advertising_set_handle,
-        160, // min. adv. interval (milliseconds * 1.6)
-        160, // max. adv. interval (milliseconds * 1.6)
-        0,   // adv. duration
-        0);  // max. num. adv. events
+        ADV_INTERVAL_UNIT, // chu kỳ nhỏ nhất
+        ADV_INTERVAL_UNIT, // chu kỳ lớn nhất
+        0,                 // thời gian phát: 0 = không giới hạn
+        0);                // số sự kiện tối đa: 0 = không giới hạn
       app_assert_status(sc);
-      // Start advertising and enable connections.
-      sc = sl_bt_legacy_advertiser_start(advertising_set_handle,
-                                         sl_bt_legacy_advertiser_connectable);
+
+      // Phát trên cả 3 kênh quảng bá 37, 38, 39
+      sc = sl_bt_advertiser_set_channel_map(advertising_set_handle, 7);
       app_assert_status(sc);
+
+      // Tạo gói quảng bá, điền dữ liệu đọc đầu tiên rồi bắt đầu phát
+      fill_adv_packet(&sData, FLAG, COMPANY_ID, ADV_NAME);
+      read_sensors(&d);
+      update_adv_data(&sData, advertising_set_handle, &d);
+      start_adv(&sData, advertising_set_handle);
+      adv_ready = true;
+      sl_led_turn_on(&sl_led_led0);   // LED sáng: quảng bá đã bắt đầu
+      app_log("Started advertising, name=%s, interval=%d ms\r\n", ADV_NAME, ADV_INTERVAL_MS);
       break;
 
     // -------------------------------
-    // This event indicates that a new connection was opened.
     case sl_bt_evt_connection_opened_id:
       break;
 
     // -------------------------------
-    // This event indicates that a connection was closed.
+    // Ngắt kết nối: phát lại với gói tuỳ chỉnh
     case sl_bt_evt_connection_closed_id:
-      // Generate data for advertising
-      sc = sl_bt_legacy_advertiser_generate_data(advertising_set_handle,
-                                                 sl_bt_advertiser_general_discoverable);
-      app_assert_status(sc);
-
-      // Restart advertising after client has disconnected.
-      sc = sl_bt_legacy_advertiser_start(advertising_set_handle,
-                                         sl_bt_legacy_advertiser_connectable);
-      app_assert_status(sc);
+      read_sensors(&d);
+      update_adv_data(&sData, advertising_set_handle, &d);
+      start_adv(&sData, advertising_set_handle);
       break;
 
-    ///////////////////////////////////////////////////////////////////////////
-    // Add additional event handlers here as your application requires!      //
-    ///////////////////////////////////////////////////////////////////////////
-
     // -------------------------------
-    // Default event handler.
+    // Timer đọc cảm biến hết hạn: đọc RFID và TinyRTC rồi cập nhật gói
+    case sl_bt_evt_system_external_signal_id:
+      if (adv_ready
+          && (evt->data.evt_system_external_signal.extsignals & SIGNAL_TICK)) {
+        read_sensors(&d);
+        update_adv_data(&sData, advertising_set_handle, &d);
+        sl_led_toggle(&sl_led_led0);  // LED nháy mỗi lần cập nhật gói
+        app_log("seq=%u MSSV=%08lX time=%02X:%02X:%02X date=%02X/%02X/20%02X status=0x%02X\r\n",
+                (unsigned int)sData.seq, (unsigned long)d.mssv_bcd,
+                (unsigned int)d.hour, (unsigned int)d.minute, (unsigned int)d.second,
+                (unsigned int)d.day, (unsigned int)d.month, (unsigned int)d.year,
+                (unsigned int)d.status);
+      }
+      break;
+
     default:
       break;
   }

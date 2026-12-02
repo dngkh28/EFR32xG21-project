@@ -1,0 +1,6 @@
+# Ket qua build va ma Studio tu sinh (sinh lai duoc khi Refresh/Build trong Studio)
+GNU ARM*/
+autogen/
+simplicity_sdk_*/
+.uceditor/
+.projectlinkstore

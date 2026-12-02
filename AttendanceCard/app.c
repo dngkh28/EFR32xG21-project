@@ -36,6 +36,9 @@
 #include "app_log.h"
 #include "sl_simple_led_instances.h"
 #include "custom_adv.h"
+#include "app_lcd.h"
+#include "ds1307.h"
+#include <stdio.h>
 
 // Chu kỳ quảng bá (ms). Đơn vị của stack là 0,625 ms nên số điền = ms x 1,6.
 // Sau này nối với lệnh cấu hình từ PC (UART).
@@ -109,6 +112,11 @@ static void read_timer_cb(sl_sleeptimer_timer_handle_t *handle, void *data)
   sl_bt_external_signal(SIGNAL_TICK);
 }
 
+DS1307_Time_t rtc_time;
+
+char time_string[20];
+char date_string[20];
+
 /**************************************************************************//**
  * Application Init: chạy timer lặp lại để đọc cảm biến theo chu kỳ.
  *****************************************************************************/
@@ -116,6 +124,25 @@ SL_WEAK void app_init(void)
 {
   sl_status_t sc;
   app_log("AttendanceCard boot\r\n");
+
+  // TinyRTC (DS1307, I2C) và LCD (từ nhánh feature/sensor)
+  DS1307_Init(I2C0);
+
+
+  // Cai dat thoi gian ban dau
+  rtc_time.hour   = 12;
+  rtc_time.minute = 44;
+  rtc_time.second = 0;
+
+  rtc_time.day   = 1;
+  rtc_time.date  = 29;
+  rtc_time.month = 11;
+  rtc_time.year  = 26;
+
+  DS1307_SetTime(&rtc_time);
+  memlcd_app_init();
+
+  // Timer lặp lại để đọc dữ liệu và cập nhật gói quảng bá (từ nhánh BLE_code)
   sc = sl_sleeptimer_start_periodic_timer_ms(&read_timer,
                                              READ_PERIOD_MS,
                                              read_timer_cb,
@@ -130,6 +157,7 @@ SL_WEAK void app_init(void)
  *****************************************************************************/
 SL_WEAK void app_process_action(void)
 {
+  memlcd_app_process_action();   // vẽ lại LCD (từ nhánh feature/sensor)
 }
 
 /**************************************************************************//**

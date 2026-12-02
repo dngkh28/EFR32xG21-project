@@ -744,6 +744,10 @@
 			<name>simplicity_sdk_2024.6.2/platform/driver/leddrv/src/sl_simple_led.c</name>
 			<type>1</type>
 			<locationURI>STUDIO_SDK_LOC/platform/driver/leddrv/src/sl_simple_led.c</locationURI>
+			<name>simplicity_sdk_2024.6.2/platform/driver/i2cspm/inc/sl_i2cspm.h</name>
+			<locationURI>STUDIO_SDK_LOC/platform/driver/i2cspm/inc/sl_i2cspm.h</locationURI>
+			<name>simplicity_sdk_2024.6.2/platform/driver/i2cspm/src/sl_i2cspm.c</name>
+			<locationURI>STUDIO_SDK_LOC/platform/driver/i2cspm/src/sl_i2cspm.c</locationURI>
 		</link>
 		<link>
 			<name>simplicity_sdk_2024.6.2/platform/emdrv/common/inc/ecode.h</name>

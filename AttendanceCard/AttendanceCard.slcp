@@ -46,6 +46,8 @@ component:
 - {id: device_init}
 - {id: gatt_configuration}
 - {id: gatt_service_device_information}
+- instance: [inst]
+  id: i2cspm
 - {id: in_place_ota_dfu}
 - instance: [vcom]
   id: iostream_usart

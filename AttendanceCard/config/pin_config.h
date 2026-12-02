@@ -135,6 +135,22 @@
 // [ACMP1]$
 
 // $[I2C0]
+// I2C0 SCL on PB00
+#ifndef I2C0_SCL_PORT                           
+#define I2C0_SCL_PORT                            gpioPortB
+#endif
+#ifndef I2C0_SCL_PIN                            
+#define I2C0_SCL_PIN                             0
+#endif
+
+// I2C0 SDA on PB01
+#ifndef I2C0_SDA_PORT                           
+#define I2C0_SDA_PORT                            gpioPortB
+#endif
+#ifndef I2C0_SDA_PIN                            
+#define I2C0_SDA_PIN                             1
+#endif
+
 // [I2C0]$
 
 // $[PTI]

@@ -1,8 +1,8 @@
 simplicity_sdk_2024.6.2/platform/common/src/sl_syscalls.o: \
- C:/Users/LENOVO/SimplicityStudio/SDKs/simplicity_sdk_5/platform/common/src/sl_syscalls.c \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\toolchain\inc\sl_gcc_preinclude.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_compiler.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_gcc.h
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\toolchain\inc\sl_gcc_preinclude.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_compiler.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_gcc.h:
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6/platform/common/src/sl_syscalls.c \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_compiler.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_gcc.h
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_compiler.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_gcc.h:

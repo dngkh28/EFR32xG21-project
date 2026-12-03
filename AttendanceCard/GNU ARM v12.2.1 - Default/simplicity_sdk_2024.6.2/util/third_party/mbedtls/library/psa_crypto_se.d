@@ -1,156 +1,156 @@
 simplicity_sdk_2024.6.2/util/third_party/mbedtls/library/psa_crypto_se.o: \
- C:/Users/LENOVO/SimplicityStudio/SDKs/simplicity_sdk_5/util/third_party/mbedtls/library/psa_crypto_se.c \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\toolchain\inc\sl_gcc_preinclude.h \
- C:/Users/LENOVO/SimplicityStudio/SDKs/simplicity_sdk_5/util/third_party/mbedtls/library/common.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\build_info.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\config/sl_mbedtls_config.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_mbedtls_config_autogen.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\security\sl_component\sl_mbedtls_support\config\sli_mbedtls_omnipresent.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sl_component_catalog.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\em_device.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21a020f1024im32.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\core_cm33.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_version.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_compiler.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_gcc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\service\interrupt_manager\inc\arm\cmsis_nvic_virtual.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\service\interrupt_manager\inc\sl_interrupt_manager.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sl_core.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sl_code_classification.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sli_code_classification.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sl_status.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\mpu_armv8.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\system_efr32mg21.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_emu.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_cmu.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_hfxo.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_hfrco.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_fsrco.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_dpll.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_lfxo.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_lfrco.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ulfrco.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_msc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_icache.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_prs.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_gpio.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_gpio_port.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ldma.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ldmaxbar.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_timer.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_usart.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_burtc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_i2c.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_lvgd.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_syscfg.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_buram.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_gpcrc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_aes.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_bufc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_smu.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_rtcc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_letimer.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_iadc.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_acmp.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_wdog.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_semailbox.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_devinfo.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_prs_signals.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_dma_descriptor.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ldmaxbar_defines.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\security\sl_component\sl_mbedtls_support\config\sli_mbedtls_acceleration.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\config/sl_mbedtls_device_config.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_mbedtls_config_transform_autogen.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\config/psa_crypto_config.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_psa_config_autogen.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\security\sl_component\sl_mbedtls_support\config\sli_psa_acceleration.h \
- D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_psa_builtin_config_autogen.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_psa.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_legacy.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_adjust_config_synonyms.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_psa_superset_legacy.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_adjust_config_key_pair_types.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_legacy_from_psa.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_adjust_auto_enabled.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_legacy_crypto.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_x509.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_ssl.h \
- c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\check_config.h \
- C:/Users/LENOVO/SimplicityStudio/SDKs/simplicity_sdk_5/util/third_party/mbedtls/library/alignment.h
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\toolchain\inc\sl_gcc_preinclude.h:
-C:/Users/LENOVO/SimplicityStudio/SDKs/simplicity_sdk_5/util/third_party/mbedtls/library/common.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\build_info.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\config/sl_mbedtls_config.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_mbedtls_config_autogen.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\security\sl_component\sl_mbedtls_support\config\sli_mbedtls_omnipresent.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sl_component_catalog.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\em_device.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21a020f1024im32.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\core_cm33.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_version.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_compiler.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\cmsis_gcc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\service\interrupt_manager\inc\arm\cmsis_nvic_virtual.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\service\interrupt_manager\inc\sl_interrupt_manager.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sl_core.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sl_code_classification.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sli_code_classification.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\common\inc\sl_status.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\cmsis\core\include\mpu_armv8.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\system_efr32mg21.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_emu.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_cmu.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_hfxo.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_hfrco.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_fsrco.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_dpll.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_lfxo.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_lfrco.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ulfrco.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_msc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_icache.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_prs.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_gpio.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_gpio_port.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ldma.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ldmaxbar.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_timer.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_usart.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_burtc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_i2c.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_lvgd.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_syscfg.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_buram.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_gpcrc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_aes.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_bufc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_smu.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_rtcc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_letimer.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_iadc.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_acmp.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_wdog.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_semailbox.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_devinfo.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_prs_signals.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_dma_descriptor.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\device\siliconlabs\efr32mg21\include\efr32mg21_ldmaxbar_defines.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\security\sl_component\sl_mbedtls_support\config\sli_mbedtls_acceleration.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\config/sl_mbedtls_device_config.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_mbedtls_config_transform_autogen.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\config/psa_crypto_config.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_psa_config_autogen.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\platform\security\sl_component\sl_mbedtls_support\config\sli_psa_acceleration.h:
-D:\Mon_hoc\HK1_nam4\TH_GTMT_TNDL\Project\AttendanceCard\autogen/sli_psa_builtin_config_autogen.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_psa.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_legacy.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_adjust_config_synonyms.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_psa_superset_legacy.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_adjust_config_key_pair_types.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_legacy_from_psa.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\psa\crypto_adjust_auto_enabled.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_legacy_crypto.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_x509.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\config_adjust_ssl.h:
-c:\users\lenovo\simplicitystudio\sdks\simplicity_sdk_5\util\third_party\mbedtls\include\mbedtls\check_config.h:
-C:/Users/LENOVO/SimplicityStudio/SDKs/simplicity_sdk_5/util/third_party/mbedtls/library/alignment.h:
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6/util/third_party/mbedtls/library/psa_crypto_se.c \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6/util/third_party/mbedtls/library/common.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/build_info.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/config/sl_mbedtls_config.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_mbedtls_config_autogen.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/security/sl_component/sl_mbedtls_support/config/sli_mbedtls_omnipresent.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_component_catalog.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/em_device.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21a020f1024im32.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/core_cm33.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_version.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_compiler.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_gcc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/service/interrupt_manager/inc/arm/cmsis_nvic_virtual.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/service/interrupt_manager/inc/sl_interrupt_manager.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_core.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_code_classification.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sli_code_classification.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_status.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/mpu_armv8.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/system_efr32mg21.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_emu.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_cmu.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_hfxo.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_hfrco.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_fsrco.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_dpll.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_lfxo.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_lfrco.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ulfrco.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_msc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_icache.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_prs.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_gpio.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_gpio_port.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldma.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldmaxbar.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_timer.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_usart.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_burtc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_i2c.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_lvgd.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_syscfg.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_buram.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_gpcrc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_aes.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_bufc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_smu.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_rtcc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_letimer.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_iadc.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_acmp.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_wdog.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_semailbox.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_devinfo.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_prs_signals.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_dma_descriptor.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldmaxbar_defines.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/security/sl_component/sl_mbedtls_support/config/sli_mbedtls_acceleration.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/config/sl_mbedtls_device_config.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_mbedtls_config_transform_autogen.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/config/psa_crypto_config.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_psa_config_autogen.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/security/sl_component/sl_mbedtls_support/config/sli_psa_acceleration.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_psa_builtin_config_autogen.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_psa.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_legacy.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_adjust_config_synonyms.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_psa_superset_legacy.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_adjust_config_key_pair_types.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_legacy_from_psa.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_adjust_auto_enabled.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_legacy_crypto.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_x509.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_ssl.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/check_config.h \
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6/util/third_party/mbedtls/library/alignment.h
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6/util/third_party/mbedtls/library/common.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/build_info.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/config/sl_mbedtls_config.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_mbedtls_config_autogen.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/security/sl_component/sl_mbedtls_support/config/sli_mbedtls_omnipresent.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_component_catalog.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/em_device.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21a020f1024im32.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/core_cm33.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_version.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_compiler.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/cmsis_gcc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/service/interrupt_manager/inc/arm/cmsis_nvic_virtual.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/service/interrupt_manager/inc/sl_interrupt_manager.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_core.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_code_classification.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sli_code_classification.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_status.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/mpu_armv8.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/system_efr32mg21.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_emu.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_cmu.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_hfxo.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_hfrco.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_fsrco.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_dpll.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_lfxo.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_lfrco.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ulfrco.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_msc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_icache.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_prs.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_gpio.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_gpio_port.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldma.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldmaxbar.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_timer.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_usart.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_burtc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_i2c.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_lvgd.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_syscfg.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_buram.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_gpcrc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_aes.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_bufc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_smu.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_rtcc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_letimer.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_iadc.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_acmp.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_wdog.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_semailbox.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_devinfo.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_prs_signals.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_dma_descriptor.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldmaxbar_defines.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/security/sl_component/sl_mbedtls_support/config/sli_mbedtls_acceleration.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/config/sl_mbedtls_device_config.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_mbedtls_config_transform_autogen.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/config/psa_crypto_config.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_psa_config_autogen.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/security/sl_component/sl_mbedtls_support/config/sli_psa_acceleration.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sli_psa_builtin_config_autogen.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_psa.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_legacy.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_adjust_config_synonyms.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_psa_superset_legacy.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_adjust_config_key_pair_types.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_legacy_from_psa.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/psa/crypto_adjust_auto_enabled.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_legacy_crypto.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_x509.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/config_adjust_ssl.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//util/third_party/mbedtls/include/mbedtls/check_config.h:
+/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6/util/third_party/mbedtls/library/alignment.h:

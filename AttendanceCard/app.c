@@ -58,11 +58,9 @@ static bool adv_ready = false;                // true sau khi boot và bắt đ�
 static sl_sleeptimer_timer_handle_t read_timer;
 
 /***************************************************************************//**
- * Hai hàm đọc dữ liệu. Hiện là GIẢ LẬP để kiểm tra quảng bá trước.
- * Khi ghép phần cứng, chỉ cần thay thân hai hàm này bằng driver thật:
- *   - rfid_read(): đọc thẻ từ module RFID, trả về MSSV dạng BCD.
- *   - rtc_read():  đọc TinyRTC (DS1307, I2C): các thanh ghi giây, phút, giờ,
- *                  ngày, tháng, năm vốn đã là BCD.
+ * Hai hàm đọc dữ liệu:
+ *   - rfid_read(): vẫn GIẢ LẬP (MSSV cố định), chờ ghép module RFID thật.
+ *   - rtc_read():  đọc giờ THẬT từ TinyRTC (DS1307, I2C).
  * Trả về true nếu đọc thành công.
  ******************************************************************************/
 static bool rfid_read(uint32_t *mssv_bcd)
@@ -76,19 +74,25 @@ static uint8_t to_bcd(uint8_t v)
   return (uint8_t)(((v / 10) << 4) | (v % 10));
 }
 
+// Đọc giờ thật từ TinyRTC (DS1307, I2C) rồi đổi sang BCD để đưa vào gói quảng bá.
+// DS1307_GetTime() trả giá trị thập phân; trả 0 nếu thành công.
+// Đọc lỗi (không có ACK, dao động dừng) thì đặt các trường giờ là 0xFF và trả false.
 static bool rtc_read(att_data_t *d)
 {
-  // Đồng hồ phần mềm giả lập, bắt đầu 29/11/2026 08:00:00, chạy theo giây
-  static uint32_t sec_of_day = 8 * 3600;
-  uint32_t t = sec_of_day;
-  sec_of_day = (sec_of_day + READ_PERIOD_MS / 1000) % 86400;
+  DS1307_Time_t t;
 
-  d->hour = to_bcd(t / 3600);
-  d->minute = to_bcd((t / 60) % 60);
-  d->second = to_bcd(t % 60);
-  d->day = to_bcd(29);
-  d->month = to_bcd(11);
-  d->year = to_bcd(26);
+  if (DS1307_GetTime(&t) != 0) {
+    d->hour = d->minute = d->second = 0xFF;
+    d->day = d->month = d->year = 0xFF;
+    return false;
+  }
+
+  d->hour = to_bcd(t.hour);
+  d->minute = to_bcd(t.minute);
+  d->second = to_bcd(t.second);
+  d->day = to_bcd(t.date);       // ngày trong tháng (t.day là thứ trong tuần)
+  d->month = to_bcd(t.month);
+  d->year = to_bcd(t.year);
   return true;
 }
 

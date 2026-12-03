@@ -16,6 +16,7 @@ C_DEPS :=
 
 # Every subdirectory with source files must be described here
 SUBDIRS := \
+Mylib \
 . \
 autogen \
 simplicity_sdk_2024.6.2/app/bluetooth/common/in_place_ota_dfu \
@@ -23,8 +24,6 @@ simplicity_sdk_2024.6.2/app/common/util/app_log \
 simplicity_sdk_2024.6.2/app/common/util/app_timer/bm \
 simplicity_sdk_2024.6.2/hardware/board/src \
 simplicity_sdk_2024.6.2/hardware/driver/configuration_over_swo/src \
-simplicity_sdk_2024.6.2/hardware/driver/memlcd/src/memlcd_usart \
-simplicity_sdk_2024.6.2/hardware/driver/memlcd/src \
 simplicity_sdk_2024.6.2/platform/Device/SiliconLabs/EFR32MG21/Source \
 simplicity_sdk_2024.6.2/platform/bootloader/api \
 simplicity_sdk_2024.6.2/platform/bootloader/app_properties \
@@ -35,9 +34,6 @@ simplicity_sdk_2024.6.2/platform/driver/leddrv/src \
 simplicity_sdk_2024.6.2/platform/emdrv/dmadrv/src \
 simplicity_sdk_2024.6.2/platform/emdrv/nvm3/src \
 simplicity_sdk_2024.6.2/platform/emlib/src \
-simplicity_sdk_2024.6.2/platform/middleware/glib/dmd/display \
-simplicity_sdk_2024.6.2/platform/middleware/glib/fonts \
-simplicity_sdk_2024.6.2/platform/middleware/glib/glib \
 simplicity_sdk_2024.6.2/platform/radio/rail_lib/plugin/pa-conversions \
 simplicity_sdk_2024.6.2/platform/radio/rail_lib/plugin/rail_util_power_manager_init \
 simplicity_sdk_2024.6.2/platform/radio/rail_lib/plugin/rail_util_pti \

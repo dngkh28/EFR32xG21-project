@@ -1,26 +1,55 @@
 /***************************************************************************//**
  * @file custom_adv.c
- * @brief Gói quảng bá tuỳ chỉnh: MSSV (RFID) + giờ (TinyRTC)
+ * @brief Gói quảng bá tuỳ chỉnh: nhiệt độ và độ ẩm (DHT11) + giờ (TinyRTC)
  ******************************************************************************/
 
 #include <string.h>
 #include "custom_adv.h"
 
-// Ghi dữ liệu mới vào các trường thay đổi của gói và tính lại độ dài.
-static void set_fields(CustomAdv_t *pData, const att_data_t *d)
+// Đổi số nguyên 0..99 sang BCD 1 byte (12 -> 0x12)
+static uint8_t bcd8(uint8_t v)
 {
-  // MSSV: byte cao trước, vd 0x23207069 -> 23 20 70 69
-  pData->mssv[0] = (d->mssv_bcd >> 24) & 0xFF;
-  pData->mssv[1] = (d->mssv_bcd >> 16) & 0xFF;
-  pData->mssv[2] = (d->mssv_bcd >> 8) & 0xFF;
-  pData->mssv[3] = d->mssv_bcd & 0xFF;
+  return (uint8_t)(((v / 10) << 4) | (v % 10));
+}
 
-  pData->hour = d->hour;
-  pData->minute = d->minute;
-  pData->second = d->second;
-  pData->day = d->day;
-  pData->month = d->month;
-  pData->year = d->year;
+// Đổi số 0..9999 sang BCD 2 byte (273 -> 02 73), ghi vào out[0..1]
+static void bcd16(uint16_t v, uint8_t out[2])
+{
+  if (v > 9999) {
+    out[0] = out[1] = ADV_INVALID_BYTE;
+    return;
+  }
+  out[0] = bcd8((uint8_t)(v / 100));
+  out[1] = bcd8((uint8_t)(v % 100));
+}
+
+// Ghi dữ liệu mới vào các trường thay đổi của gói và tính lại độ dài.
+void adv_set_values(CustomAdv_t *pData, const att_data_t *d)
+{
+  if (d->temp_valid && d->temp_x10 >= 0) {
+    bcd16((uint16_t)d->temp_x10, pData->temp);
+  } else {
+    pData->temp[0] = pData->temp[1] = ADV_INVALID_BYTE;
+  }
+
+  if (d->hum_valid) {
+    bcd16(d->hum_x10, pData->hum);
+  } else {
+    pData->hum[0] = pData->hum[1] = ADV_INVALID_BYTE;
+  }
+
+  if (d->time_valid) {
+    pData->hour = bcd8(d->hour);
+    pData->minute = bcd8(d->minute);
+    pData->second = bcd8(d->second);
+    pData->day = bcd8(d->day);
+    pData->month = bcd8(d->month);
+    pData->year = bcd8(d->year);
+  } else {
+    pData->hour = pData->minute = pData->second = ADV_INVALID_BYTE;
+    pData->day = pData->month = pData->year = ADV_INVALID_BYTE;
+  }
+
   pData->status = d->status;
   pData->seq++;   // gói mới -> tăng số thứ tự (quay vòng 0..255)
 
@@ -55,7 +84,7 @@ void fill_adv_packet(CustomAdv_t *pData, uint8_t flags, uint16_t companyID,
 
   pData->seq = 0xFF;       // gói đầu tiên sẽ có seq = 0
   att_data_t zero = {0};
-  set_fields(pData, &zero);
+  adv_set_values(pData, &zero);
 }
 
 void start_adv(CustomAdv_t *pData, uint8_t advertising_set_handle)
@@ -78,7 +107,7 @@ void update_adv_data(CustomAdv_t *pData, uint8_t advertising_set_handle,
                      const att_data_t *data)
 {
   sl_status_t sc;
-  set_fields(pData, data);
+  adv_set_values(pData, data);
 
   // Nạp gói mới (áp dụng từ lần phát kế tiếp)
   sc = sl_bt_legacy_advertiser_set_data(advertising_set_handle, 0, pData->data_size, (const uint8_t *)pData);

@@ -27,6 +27,12 @@ static int currentLine = 0;
 
 static volatile bool clockTick = false;
 
+// Giá trị DHT11 do app.c cập nhật, LCD chỉ hiển thị
+static bool     dhtValid = false;
+static int16_t  dhtTemp_x10 = 0;
+static uint16_t dhtHum_x10 = 0;
+static char     dht_string[24];
+
 /*******************************************************************************
  **************************   LOCAL FUNCTIONS   ********************************
  ******************************************************************************/
@@ -102,6 +108,13 @@ void memlcd_app_init(void)
 }
 
 
+void memlcd_app_set_dht(bool valid, int16_t temp_x10, uint16_t hum_x10)
+{
+    dhtValid = valid;
+    dhtTemp_x10 = temp_x10;
+    dhtHum_x10 = hum_x10;
+}
+
 void memlcd_app_update(void)
 {
     int result;
@@ -164,6 +177,25 @@ void memlcd_app_update(void)
                               currentLine++,
                               GLIB_ALIGN_LEFT,
                               5, 5, true);
+    }
+
+    // Nhiet do va do am (DHT11)
+    if (dhtValid)
+    {
+        snprintf(dht_string, sizeof(dht_string), "T: %d.%d C",
+                 dhtTemp_x10 / 10, dhtTemp_x10 % 10);
+        GLIB_drawStringOnLine(&glibContext, dht_string, currentLine++,
+                              GLIB_ALIGN_LEFT, 5, 5, true);
+
+        snprintf(dht_string, sizeof(dht_string), "H: %u.%u %%",
+                 dhtHum_x10 / 10, dhtHum_x10 % 10);
+        GLIB_drawStringOnLine(&glibContext, dht_string, currentLine++,
+                              GLIB_ALIGN_LEFT, 5, 5, true);
+    }
+    else
+    {
+        GLIB_drawStringOnLine(&glibContext, "DHT11 ERROR", currentLine++,
+                              GLIB_ALIGN_LEFT, 5, 5, true);
     }
 
     DMD_updateDisplay();

@@ -6,6 +6,7 @@ extern "C" {
 #endif
 
 #include <stdint.h>
+#include <stdbool.h>
 #include "sl_bt_api.h"
 #include "app_assert.h"
 
@@ -18,8 +19,12 @@ extern "C" {
 #define NAME_MAX_LENGTH 10
 
 // Cờ trạng thái (byte status)
-#define STATUS_RFID_VALID   (1 << 0)  // đã đọc được thẻ RFID
+#define STATUS_DHT_VALID    (1 << 0)  // đã đọc được DHT11 (nhiệt độ, độ ẩm)
 #define STATUS_RTC_VALID    (1 << 1)  // đọc được giờ từ TinyRTC
+#define STATUS_STALE        (1 << 3)  // DHT11 lỗi lần này, đang dùng lại giá trị cũ
+
+// Byte dùng cho trường không có dữ liệu (lỗi hoặc không được chọn)
+#define ADV_INVALID_BYTE    0xFF
 
 typedef struct
 {
@@ -36,8 +41,9 @@ typedef struct
 
   // Dữ liệu của đồ án (12 byte). Mọi số đều ở dạng BCD để Simplicity Connect
   // hiện hex mà đọc được như số thập phân.
-  uint8_t mssv[4];   // MSSV đọc từ RFID, vd 23207069 -> 23 20 70 69
-  uint8_t hour;      // giờ   (TinyRTC/DS1307 lưu sẵn dạng BCD)
+  uint8_t temp[2];   // nhiệt độ x10 (độ C), vd 27,3 C -> 02 73
+  uint8_t hum[2];    // độ ẩm x10 (%RH), vd 60,5 % -> 06 05
+  uint8_t hour;      // giờ
   uint8_t minute;    // phút
   uint8_t second;    // giây
   uint8_t day;       // ngày
@@ -56,15 +62,22 @@ typedef struct
   uint8_t data_size; // độ dài thực của gói quảng bá
 } CustomAdv_t;
 
-// Dữ liệu một lần đọc (do RFID và RTC cung cấp), tất cả dạng BCD
+// Dữ liệu một lần đọc (DHT11 và TinyRTC). Số ở dạng nhị phân thường; custom_adv.c đổi sang BCD
+// khi đưa vào gói. Trường không hợp lệ (valid = false) sẽ được đặt 0xFF trong gói.
 typedef struct
 {
-  uint32_t mssv_bcd; // 0x23207069
-  uint8_t hour, minute, second;
-  uint8_t day, month, year;
-  uint8_t status;
+  bool     temp_valid;
+  int16_t  temp_x10;
+  bool     hum_valid;
+  uint16_t hum_x10;
+  bool     time_valid;
+  uint8_t  hour, minute, second;
+  uint8_t  day, month, year;
+  uint8_t  status;
 } att_data_t;
 
+// Ghi dữ liệu vào gói (chưa gửi cho stack), tăng seq. Tách riêng để kiểm thử trên PC.
+void adv_set_values(CustomAdv_t *pData, const att_data_t *d);
 void fill_adv_packet(CustomAdv_t *pData, uint8_t flags, uint16_t companyID,
                      const char *name);
 void start_adv(CustomAdv_t *pData, uint8_t advertising_set_handle);

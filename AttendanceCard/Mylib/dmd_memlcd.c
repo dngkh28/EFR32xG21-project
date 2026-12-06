@@ -481,7 +481,7 @@ EMSTATUS DMD_sleep(void)
     return DMD_ERROR_DRIVER_NOT_INITIALIZED;
   }
 
-  return sl_memlcd_power_on(memlcd, false);
+  return lcd_power_on(memlcd, false);
 }
 
 EMSTATUS DMD_wakeUp(void)
@@ -490,7 +490,7 @@ EMSTATUS DMD_wakeUp(void)
     return DMD_ERROR_DRIVER_NOT_INITIALIZED;
   }
 
-  return sl_memlcd_power_on(memlcd, true);
+  return lcd_power_on(memlcd, true);
 }
 
 EMSTATUS DMD_flipDisplay(int horizontal, int vertical)

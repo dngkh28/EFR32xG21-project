@@ -1,7 +1,6 @@
-i2c_bb.o: ../i2c_bb.c \
+Mylib/gpio.o: ../Mylib/gpio.c \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h \
- ../i2c_bb.h ../att_hw.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_gpio.h \
+ ../Mylib/gpio.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/em_device.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21a020f1024im32.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/core_cm33.h \
@@ -53,17 +52,9 @@ i2c_bb.o: ../i2c_bb.c \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_prs_signals.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_dma_descriptor.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldmaxbar_defines.h \
- /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_component_catalog.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_assert.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_bus.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_common.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_assert.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_enum.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/service/udelay/inc/sl_udelay.h
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_component_catalog.h
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h:
-../i2c_bb.h:
-../att_hw.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_gpio.h:
+../Mylib/gpio.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/em_device.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21a020f1024im32.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/CMSIS/Core/Include/core_cm33.h:
@@ -116,9 +107,3 @@ i2c_bb.o: ../i2c_bb.c \
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_dma_descriptor.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/efr32mg21_ldmaxbar_defines.h:
 /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_component_catalog.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_assert.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_bus.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_common.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_assert.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_enum.h:
-/home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/service/udelay/inc/sl_udelay.h:

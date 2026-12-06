@@ -2,6 +2,8 @@
 
 Cập nhật lần cuối: 02/12/2026. File này để quay lại làm tiếp, không phải báo cáo nộp.
 
+> **Lưu ý (06/12/2026):** các mục 1 đến 9 là lịch sử (giai đoạn RFID, quang trở). Trạng thái hiện tại nằm ở **mục 10** cuối file.
+
 ## 1. Mục tiêu hiện tại
 Thực hiện **Câu 1** của đồ án (Đồ án 2026.pdf): hệ thống đo nhiệt độ và độ ẩm trên EFR32xG21 (BRD4180B + BRD4001A).
 
@@ -159,3 +161,114 @@ Theo yêu cầu: bỏ quang trở, dùng **RC522 (MFRC522, 13,56 MHz, SPI)**. Đ
 - Phát hiện: PA04 và PC01 là CTS/RTS của VCOM (config cũ bật CTS+RTS). Đã đổi `SL_IOSTREAM_USART_VCOM_FLOW_CONTROL_TYPE` sang `usartHwFlowControlNone` để dùng hai chân này cho RC522.
 - Chưa build lại trong Studio sau thay đổi này; chưa thử UART VCOM khi tắt điều khiển luồng trên board.
 - `anh_chanboard.pdf` là tài liệu của Silicon Labs, không nên commit lên repo công khai.
+
+## 10. Trạng thái hiện tại (06/12/2026)
+
+### Hệ thống
+Board BRD4180B (EFR32xG21) đọc **DHT11** (nhiệt độ, độ ẩm) và **TinyRTC DS1307** (giờ), hiển thị trên **LCD**, quảng bá qua **BLE** (tên `ATT-01`) và gửi **PC qua UART (VCOM)**. RFID đã bỏ.
+
+### Nối chân (UG427, header EXP của BRD4001A)
+| Tín hiệu | Chân | EXP |
+|---|---|---|
+| DHT11 DATA | PD03 | 13 |
+| TinyRTC SCL (I2C0) | PB00 | 7 |
+| TinyRTC SDA (I2C0) | PB01 | 9 |
+| Nguồn | 3V3 | 20 |
+| Mass | GND | 1 |
+- Chân DATA đổi ở `Mylib/dht11.h`. PD02 dùng chung LED0, PB00 và PB01 dùng chung BTN0 và BTN1.
+- EXP 3, 5, 15, 16 là NC. PA04 không có trên EXP (chỉ có ở pad P22).
+- DHT11 cần điện trở kéo lên 10 kΩ trên DATA (module 3 chân thường đã có).
+
+### Phần mềm (thư mục `AttendanceCard/`)
+| File | Vai trò |
+|---|---|
+| `app.c` | Timer 100 ms, lấy mẫu theo chu kỳ, lệnh UART, cập nhật LCD và gói BLE |
+| `Mylib/gpio.c/.h` | Driver GPIO mức thanh ghi (của nhóm) |
+| `Mylib/dht11.c/.h` | Driver DHT11 một dây, dùng `gpio`, đo xung bằng DWT |
+| `Mylib/ds1307.c/.h` | Driver TinyRTC qua I2C0 |
+| `Mylib/app_lcd.c/.h` | Vẽ LCD: tên, giờ, ngày, nhiệt độ, độ ẩm |
+| `custom_adv.c/.h` | Gói quảng bá BLE |
+| `att_proto.c/.h` | Khung UART có CRC-16 |
+| `att_filter.c/.h` | Lọc trung bình trượt (tắt, 3, 5 mẫu) |
+
+Mặc định: lấy mẫu 2 s, lọc MA3, info_mask 7, quảng bá 1000 ms, tự gửi bật. Giờ mặc định 29/11/2026 12:44 chỉ được đặt khi DS1307 chưa từng chạy.
+
+### Khung UART (PC <-> MCU, 115200)
+`[0xAA][LEN][CMD][SEQ][PAYLOAD][CRC_H][CRC_L]`, CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) trên `LEN..PAYLOAD`, số nhiều byte big-endian.
+- PC gửi: `0x01` PING, `0x02` GET_CONFIG, `0x03` SET_CONFIG (7 byte: chu kỳ mẫu 2, bộ lọc, mask, chu kỳ quảng bá 2, stream), `0x04` SET_TIME (6 byte), `0x05` READ_NOW.
+- MCU trả: `0x81` ACK, `0x82` CONFIG, `0x83` REPORT (13 byte: y mo d h mi s, nhiệt độ x10 có dấu, độ ẩm x10, status, seq), `0x8F` NAK (1 sai độ dài, 2 tham số, 3 lệnh lạ, 4 RTC).
+- status: bit0 DHT OK, bit1 RTC OK, bit2 đã lọc, bit3 giá trị cũ.
+- Ví dụ: PING seq 1 = `AA 00 01 01 EF 8C`.
+
+### Gói quảng bá BLE (27 byte)
+`02 01 06 | 0F FF FF 02 | temp(2) hum(2) hh mm ss dd mm yy status seq | 07 09 "ATT-01"`
+- Số dạng BCD (27,3 °C = `02 73`, 60,5 % = `06 05`). Trường không hợp lệ hoặc không được chọn là `FF`. seq quay vòng 0..255.
+
+### Git
+- Repo của nhóm: `hngngynt2005-byte/-AttendanceCard` (nhánh `BLE_code`, `dev`, `HIENTHI`, `feature/sensor`).
+- Repo cá nhân: `dngkh28/EFR32xG21-project`, nhánh **`Merged_code`** (đã đẩy, commit `ac2a747`).
+- Nhánh đang làm ở máy: `rescue-BLE-Tiny-LCD` (cùng commit với `Merged_code` trên GitHub).
+- Đã xóa file không dùng (bmp, các hàm vẽ GLIB không gọi, `Protocols/i2c.h`, báo cáo import), xác nhận bằng cách relink: firmware không đổi kích thước.
+- Thư mục build `GNU ARM*/` đang nằm trong git, từng gây lỗi `target pattern` vì đường dẫn Windows của đồng đội. Nên đưa vào `.gitignore`.
+
+### Kiểm thử
+- Ứng dụng PC (`../AttendanceCard_PC`, C và SQLite): 81 kiểm tra đơn vị và 75 đầu cuối, chạy với phần cứng giả. Ứng dụng này chưa nằm trong git.
+- Firmware biên dịch sạch bằng ARM GCC và đã Build trong Studio.
+
+### Chưa kiểm chứng trên board
+- Định thời DHT11 qua `gpio.c`, đọc DS1307 thật, LCD khi đọc DHT11.
+- Lần thử trước board không trả lời ping rồi mất kết nối USB (chưa rõ nguyên nhân). Khi thử lại, nối từng module một.
+
+### Việc kế tiếp
+1. Nối DHT11, nạp board, kiểm tra LCD, gói BLE (Simplicity Connect) và UART (`./att_pc monitor`).
+2. Dọn git: `.gitignore` cho `GNU ARM*/`, quyết định về `AttendanceCard_PC` và file này.
+3. Viết báo cáo.
+
+Open: chân DHT11 đang là PD03, cần xác nhận khớp dây thật; giá trị "đã Build sạch" lấy từ lần Build gần nhất của bạn, chưa kiểm lại warning; file này chứa MSSV và đang nằm trong repo công khai, cần quyết định giữ hay xóa.
+
+## 11. Khung truyền Bluetooth (chi tiết)
+
+Nguồn: `custom_adv.h`, `custom_adv.c`. Đây là **gói quảng bá BLE một chiều** (board phát, điện thoại hoặc board khác quét); không có lệnh ngược lại và không có CRC riêng (lớp liên kết BLE tự kiểm tra). Khung UART với PC là khung khác (mục 10).
+
+### Cấu trúc gói (27 byte, tối đa 31)
+Gói gồm ba khối AD của chuẩn BLE, mỗi khối là `[độ dài][loại][dữ liệu]`:
+
+| Khối | Byte | Giải thích |
+|---|---|---|
+| Flags | `02 01 06` | độ dài 2, loại `0x01`, giá trị `0x06` (General Discoverable, không hỗ trợ BR/EDR) |
+| Manufacturer Specific | `0F FF FF 02` + 12 byte dữ liệu | độ dài 15 (= 1 loại + 2 company + 12 dữ liệu), loại `0xFF`, Company ID `0x02FF` (byte thấp trước: `FF 02`) |
+| Tên thiết bị | `07 09 41 54 54 2D 30 31` | độ dài 7, loại `0x09` (Complete Local Name), chuỗi `ATT-01` |
+
+Độ dài tổng = 3 (Flags) + 16 (Manufacturer, tính cả byte độ dài) + 2 + số ký tự của tên (6) = 27.
+
+### 12 byte dữ liệu trong Manufacturer Data
+Tất cả dạng **BCD** để Simplicity Connect hiện hex đọc được như số thập phân.
+
+| Vị trí | 0-1 | 2-3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Trường | nhiệt độ x10 | độ ẩm x10 | giờ | phút | giây | ngày | tháng | năm (2 chữ số) | status | seq |
+
+- Nhiệt độ và độ ẩm: 27,3 °C = `02 73`, 60,5 % = `06 05`, 100,0 % = `10 00`.
+- Trường không có dữ liệu (DHT11 hoặc RTC lỗi, hoặc bị tắt bằng `info_mask`) = `FF`. Nhiệt độ âm không biểu diễn được trong BCD nên cũng là `FF FF`.
+- status: bit0 DHT11 đọc được, bit1 TinyRTC đọc được, bit3 DHT11 lỗi nên đang dùng giá trị cũ.
+- seq: tăng 1 mỗi lần cập nhật gói, quay vòng 0..255, để biết gói đã mới hay chưa.
+
+### Ví dụ
+27,3 °C, 60,5 %, 09:30:15 ngày 05/12/2026, status `03`, seq 1:
+```
+02 01 06 | 0F FF FF 02 | 02 73 06 05 09 30 15 05 12 26 03 01 | 07 09 41 54 54 2D 30 31
+ Flags   |  Manuf hdr  |          12 byte dữ liệu            |        Tên ATT-01
+```
+Viết liền: `02 01 06 0F FF FF 02 02 73 06 05 09 30 15 05 12 26 03 01 07 09 41 54 54 2D 30 31`
+
+### Tham số phát
+- Loại connectable, kênh 37, 38, 39. Chu kỳ mặc định 1000 ms (đơn vị stack 0,625 ms nên số điền = ms x 1,6); đổi bằng lệnh `SET_CONFIG` qua UART (100 đến 10000 ms).
+- Tên tối đa 10 ký tự (`NAME_MAX_LENGTH`), tổng gói không được vượt 31 byte.
+- Gói được nạp lại sau mỗi lần lấy mẫu (mặc định 2 s) và khi cấu hình đổi; trong lúc ngắt kết nối thì phát lại gói hiện tại.
+- Thông tin trong gói lọc theo `info_mask` (bit0 nhiệt độ, bit1 độ ẩm, bit2 giờ).
+
+### Đã kiểm chứng và chưa kiểm chứng
+- Đã kiểm chứng trên PC: bộ test đơn vị so từng byte của gói với giá trị mong đợi (kể cả `FF`, seq quay vòng, tên dài bị cắt) và e2e so giá trị trong gói với giá trị PC nhận qua UART.
+- Chưa kiểm chứng: cách Simplicity Connect hiển thị Manufacturer Data trên điện thoại thật, và gói phát thật trên sóng.
+
+Open: giờ trong gói lấy từ DS1307 mỗi lần lấy mẫu nên có thể lệch tối đa một chu kỳ lấy mẫu so với giờ hiện tại; cần xác nhận chu kỳ lấy mẫu mong muốn khi thử bằng điện thoại.

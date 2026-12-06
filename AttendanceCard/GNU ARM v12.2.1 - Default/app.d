@@ -85,17 +85,18 @@ app.o: ../app.c \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//protocol/bluetooth/inc/sl_bt_api.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//protocol/bluetooth/inc/sl_bgapi.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//protocol/bluetooth/inc/sl_bt_api_compatibility.h \
- ../app.h \
  /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_simple_led_instances.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/driver/leddrv/inc/sl_simple_led.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/driver/leddrv/inc/sl_led.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_gpio.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_assert.h \
  /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_bus.h \
- ../custom_adv.h \
+ ../app.h ../custom_adv.h \
  /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/Mylib/app_lcd.h \
  /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/Mylib/ds1307.h \
- /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_i2c.h
+ /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_i2c.h \
+ /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/Mylib/dht11.h \
+ ../att_proto.h ../att_filter.h
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/toolchain/inc/sl_gcc_preinclude.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_common.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/Device/SiliconLabs/EFR32MG21/Include/em_device.h:
@@ -182,14 +183,17 @@ app.o: ../app.c \
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//protocol/bluetooth/inc/sl_bt_api.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//protocol/bluetooth/inc/sl_bgapi.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//protocol/bluetooth/inc/sl_bt_api_compatibility.h:
-../app.h:
 /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/autogen/sl_simple_led_instances.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/driver/leddrv/inc/sl_simple_led.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/driver/leddrv/inc/sl_led.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_gpio.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/common/inc/sl_assert.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_bus.h:
+../app.h:
 ../custom_adv.h:
 /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/Mylib/app_lcd.h:
 /home/thu/SimplicityStudio/v5_workspace/AttendanceCard/Mylib/ds1307.h:
 /home/thu/SimplicityStudio/SDKs/simplicity_sdk_6//platform/emlib/inc/em_i2c.h:
+/home/thu/SimplicityStudio/v5_workspace/AttendanceCard/Mylib/dht11.h:
+../att_proto.h:
+../att_filter.h:

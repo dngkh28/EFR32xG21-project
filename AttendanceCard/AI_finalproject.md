@@ -199,6 +199,7 @@ Mặc định: lấy mẫu 2 s, lọc MA3, info_mask 7, quảng bá 1000 ms, t�
 - MCU trả: `0x81` ACK, `0x82` CONFIG, `0x83` REPORT (13 byte: y mo d h mi s, nhiệt độ x10 có dấu, độ ẩm x10, status, seq), `0x8F` NAK (1 sai độ dài, 2 tham số, 3 lệnh lạ, 4 RTC).
 - status: bit0 DHT OK, bit1 RTC OK, bit2 đã lọc, bit3 giá trị cũ.
 - Ví dụ: PING seq 1 = `AA 00 01 01 EF 8C`.
+- Mỗi lần lấy mẫu (khi bật tự gửi), firmware in một **dòng chữ** ra VCOM để xem trên console Studio, ví dụ `T=27.3C H=60.5% 09:30:15 05/12/2026 st=07 seq=7` (`--` khi không có giá trị, thêm `[DHT11 loi]` hoặc `[RTC loi]`). **Khung nhị phân chỉ được gửi sau khi board đã nhận ít nhất một khung hợp lệ từ PC** (ví dụ GET_CONFIG lúc ứng dụng kết nối) và giữ tới khi reset board; nhờ vậy console Studio khi chưa có ứng dụng PC chỉ có chữ, không có ký tự lạ. Chữ ASCII không bao giờ là `0xAA` nên bộ nhận PC bỏ qua được. Lưu ý: `att_cli ... monitor` (bản Windows) chỉ nghe chứ không gửi lệnh trước, nên cần chạy một lệnh bất kỳ (ví dụ `ping`) sau mỗi lần reset board thì mới nhận khung nhị phân.
 
 ### Gói quảng bá BLE (27 byte)
 `02 01 06 | 0F FF FF 02 | temp(2) hum(2) hh mm ss dd mm yy status seq | 07 09 "ATT-01"`

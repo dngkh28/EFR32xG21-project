@@ -29,6 +29,7 @@
  ******************************************************************************/
 #include <stdbool.h>
 #include <string.h>
+#include <stdio.h>
 #include "em_common.h"
 #include "app_assert.h"
 #include "sl_bluetooth.h"
@@ -47,7 +48,10 @@
 // ---------------------------------------------------------------------------
 // Đọc DHT11 (một dây, qua Mylib/gpio) và TinyRTC (I2C), hiển thị LCD, quảng bá BLE,
 // gửi PC qua UART (VCOM). PC cấu hình qua UART bằng giao thức khung (att_proto).
-// Firmware KHÔNG in log chữ ra VCOM để không lẫn vào khung nhị phân.
+// Mỗi lần lấy mẫu (khi bật tự gửi) firmware in một dòng chữ dễ đọc ra VCOM để xem bằng console của Studio.
+// Khung nhị phân dành cho ứng dụng PC chỉ được gửi sau khi board đã nhận ít nhất một khung hợp lệ từ PC
+// (ví dụ GET_CONFIG lúc ứng dụng kết nối), nên console chỉ có chữ khi chưa có ứng dụng PC nào nói chuyện.
+// Ứng dụng PC bỏ qua chữ vì chỉ đồng bộ ở byte 0xAA, mà chữ ASCII không bao giờ là 0xAA.
 // ---------------------------------------------------------------------------
 
 #define TICK_MS          100                  // nhịp timer cơ sở
@@ -71,6 +75,7 @@ static att_parser_t parser;
 static uint32_t     ms_since_sample = 0;
 static uint32_t     rx_idle_ms = 0;
 static uint16_t     sample_seq = 0;
+static bool         host_seen = false;        // đã nhận ít nhất một khung hợp lệ từ PC kể từ khi reset
 
 // Kết quả đo gần nhất (đã lọc)
 static bool     have_dht = false;
@@ -114,6 +119,39 @@ static void send_report(uint8_t seq)
   uint8_t p[ATT_REPORT_PAYLOAD_LEN];
   att_report_pack(&last, p);
   uart_send(ATT_RSP_REPORT, seq, p, ATT_REPORT_PAYLOAD_LEN);
+}
+
+// Dòng chữ dễ đọc, ví dụ "T=27.3C H=60.5% 09:30:15 05/12/2026 st=07 seq=7"; "--" nếu không có giá trị
+static void print_text_line(void)
+{
+  char line[96];
+  char t[12], h[12], clk[12], date[16];
+  bool dht = (last.status & (ATT_ST_DHT_OK | ATT_ST_STALE)) != 0;
+
+  if (dht && last.temp_x10 >= 0) {
+    snprintf(t, sizeof(t), "%d.%dC", last.temp_x10 / 10, last.temp_x10 % 10);
+  } else {
+    snprintf(t, sizeof(t), "--");
+  }
+  if (dht) {
+    snprintf(h, sizeof(h), "%u.%u%%", (unsigned)(last.hum_x10 / 10), (unsigned)(last.hum_x10 % 10));
+  } else {
+    snprintf(h, sizeof(h), "--");
+  }
+  if (last.status & ATT_ST_RTC_OK) {
+    snprintf(clk, sizeof(clk), "%02u:%02u:%02u", last.hour, last.minute, last.second);
+    snprintf(date, sizeof(date), "%02u/%02u/20%02u", last.day, last.month, last.year);
+  } else {
+    snprintf(clk, sizeof(clk), "--:--:--");
+    snprintf(date, sizeof(date), "--/--/----");
+  }
+  int n = snprintf(line, sizeof(line), "T=%s H=%s %s %s st=%02X seq=%u%s%s\r\n", t, h, clk, date,
+                   (unsigned)last.status, (unsigned)last.seq,
+                   (last.status & ATT_ST_DHT_OK) ? "" : " [DHT11 loi]",
+                   (last.status & ATT_ST_RTC_OK) ? "" : " [RTC loi]");
+  if (n > 0) {
+    sl_iostream_write(sl_iostream_vcom_handle, line, (size_t)n);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -242,6 +280,7 @@ static bool time_fields_valid(const uint8_t *p)
 
 static void handle_frame(const att_frame_t *f)
 {
+  host_seen = true;              // có ứng dụng PC đang nói chuyện: từ giờ gửi cả khung nhị phân
   switch (f->cmd) {
     case ATT_CMD_PING:
       send_ack(f->cmd, f->seq, 0);
@@ -347,7 +386,10 @@ static void on_tick(void)
     ms_since_sample = 0;
     take_sample();
     if (cfg.stream) {
-      send_report(0);
+      if (host_seen) {
+        send_report(0);
+      }
+      print_text_line();
     }
   }
 }
